@@ -2,7 +2,6 @@
 
 # Stoping the container
 docker image prune --all --force
-# docker system prune --all --force
 
 # Downloading and overwriting the compose file
 wget -O compose.yaml https://raw.githubusercontent.com/juronja/DiluteRight/refs/heads/main/compose.yaml
