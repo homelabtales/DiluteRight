@@ -22,4 +22,10 @@ jobs:
         password: ${{ secrets.DOCKER_HUB_TOKEN }}      
     - name: Push docker image to Docker hub
       run: docker push juronja/dilute-right:latest
-
+    - name: Deploy on HOSTING-PROD
+      uses: appleboy/ssh-action@v1
+      with:
+        host: hosting-prod.lan
+        username: ${{ vars.SSH_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        script_path: ../compose-commands.sh
