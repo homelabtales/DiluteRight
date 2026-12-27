@@ -26,6 +26,6 @@ jobs:
       uses: appleboy/ssh-action@v1
       with:
         host: hosting-prod.lan
-        username: ${{ vars.SSH_USER }}
-        key: ${{ secrets.SSH_PRIVATE_KEY }}
-        script_path: ../compose-commands.sh
+        username: ${{ vars.HOSTING_PROD_SSH_USER }}
+        key: ${{ secrets.HOSTING_PROD_SSH_PRIVATE_KEY }}
+        script_path: compose-commands.sh
